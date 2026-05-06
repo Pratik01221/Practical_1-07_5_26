@@ -1,0 +1,196 @@
+const os = require('os');
+const path = require('path');
+const color = require('colors');
+
+const fs = require('fs');
+
+const XLSX = require('xlsx');
+
+
+
+// console.log("System Information");
+
+// console.log(`1. Operating System Type: ${os.type()}`);
+// console.log(`2. Platform: ${os.platform()}`);
+// console.log(`3. CPU Architecture: ${os.arch()}`);
+// console.log(`4. Hostname: ${os.hostname()}`);
+// console.log(`5. Total Memory: ${(os.totalmem()/ (1024 **3))} gb`);
+// console.log(`6. Free Memory: ${(os.freemem()/ (1024**3))} gb`);
+// console.log(`7. System Uptime: ${(os.uptime()/3600)} hr`);
+
+// console.log("1. Current File Name:", path.basename(__filename));
+// console.log("2. Current Directory Name:", path.dirname(__filename));
+// console.log("3. File Extension",path.extname(__filename));
+
+// const joinpath = path.join("folder","subfolder","demo.txt");
+// console.log("4. JoinedPath:",joinpath);
+
+// const normalizedpath = path.normalize('/users/admin/../documents/file.txt');
+// console.log("5. Normalized Path:",normalizedpath);
+
+// const absolutepath = path.resolve('folder','demo.txt');
+// console.log("6. AbsolutePath:", absolutepath);
+
+// color.setTheme({
+//         values : 'cyan',
+//         success: 'green',
+//         warning: 'magenta',
+//         error : ['red','bold'],
+//         important : ['white','underline'],
+//         title: ['white','bgBlue']
+// });
+
+
+// console.log('Welcome to IMCC'.green.bgWhite);
+
+// console.log("Value: 500".values);
+// console.log("Success: File Upload".success);
+// console.log("Warning: Low Memory".warning);
+// console.log("Error: Something Went to Wrong".error);
+// console.log("Imcc".title);
+
+
+// raed file content
+
+// fs.readFile('demo.txt','utf8',(err,data) =>{
+//     if(err){
+//         console.log("Error in File loading")
+//     }
+
+//     let character = data.length;
+
+//     let vowels = (data.match(/[aeiouAEIOU]/g) || []).length;
+
+//     let consonants = (data.match(/[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]/g) || []).length;
+//     let words = data.trim().split(/\s+/).length
+//     let lines = data.split('\n').length
+//     let digits = (data.match(/[0-9]/g)||[]).length
+//     let specialchar = (data.match(/[^a-zA-Z0-9\s]/g) || []).length
+
+
+//     console.log("Total Characters :", character);
+//     console.log("Total Vowels :", vowels);
+//     console.log("Total Consonants :", consonants);
+//     console.log("Total Words :", words);
+//     console.log("Total Lines :", lines);
+//     console.log("Total Digits :", digits);
+//     console.log("Total Special Characters :", specialchar);
+// })
+
+
+// Install package first:
+// npm install xlsx
+
+ 
+
+// try {
+//     // Student Data
+//     const students = [
+//         { Name: "Rahul", Age: 21, Weight: 65 },
+//         { Name: "Priya", Age: 22, Weight: 55 },
+//         { Name: "Amit", Age: 20, Weight: 70 }
+//     ];
+
+//     // Convert JSON data to worksheet
+//     const worksheet = XLSX.utils.json_to_sheet(students);
+
+//     // Create workbook
+//     const workbook = XLSX.utils.book_new();
+
+//     // Append worksheet to workbook
+//     XLSX.utils.book_append_sheet(workbook, worksheet, "Students");
+
+//     // Write workbook to file
+//     XLSX.writeFile(workbook, "student.xlsx");
+
+//     console.log("student.xlsx file created successfully");
+
+//     // Read Excel file
+//     const readWorkbook = XLSX.readFile("student.xlsx");
+
+//     // Get first sheet name
+//     const sheetName = readWorkbook.SheetNames[0];
+
+//     // Get worksheet
+//     const readWorksheet = readWorkbook.Sheets[sheetName];
+
+//     // Convert worksheet to JSON
+//     const jsonData = XLSX.utils.sheet_to_json(readWorksheet);
+
+//     // Display JSON data
+//     console.log("Student Data in JSON Format:");
+//     console.log(jsonData);
+
+// } catch (error) {
+//     console.log("Error:", error.message);
+// }
+// // ..............................................................................
+
+// // Import fs module
+// // const fs = require('fs');
+
+// // Employee Data
+// const employees = [
+//     {
+//         name: "Rahul Sharma",
+//         email: "rahul@gmail.com",
+//         jobProfile: "Software Developer"
+//     },
+//     {
+//         name: "Priya Patil",
+//         email: "priya@gmail.com",
+//         jobProfile: "Web Designer"
+//     },
+//     {
+//         name: "Amit Kumar",
+//         email: "amit@gmail.com",
+//         jobProfile: "Database Administrator"
+//     }
+// ];
+
+// try {
+//     // Convert object to JSON string
+//     const jsonData = JSON.stringify(employees, null, 2);
+
+//     // Write JSON data to file
+//     fs.writeFileSync('empdata.json', jsonData);
+
+//     console.log("empdata.json file created successfully");
+
+//     // Read JSON file
+//     const data = fs.readFileSync('empdata.json', 'utf8');
+
+//     // Convert JSON string to object
+//     const employeeData = JSON.parse(data);
+
+//     // Display data
+//     console.log("Employee Data:");
+//     console.log(employeeData);
+
+// } catch (error) {
+//     console.log("Error:", error.message);
+// }
+
+
+// ..............................................................
+
+// Import http module
+const http = require('http');
+
+// Create server
+const server = http.createServer((req, res) => {
+
+    // Set response header
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+
+    // Send response data
+    res.write("Welcome to Node.js HTTP Server");
+
+    // End response
+    res.end();
+});
+
+// Server listens on port 3000
+server.listen(3000, () => {
+    console.log("Server is running at http://localhost:3000");
+});
